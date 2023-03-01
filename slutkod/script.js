@@ -17,15 +17,17 @@ let currentPlayer = "X";
 let running = false;
 let timer = null;
 let timeLeft = 5;
-
+//asdf
 initializeGame();
+
 statusText.textContent = `Spelare1 börjar`;
 
 function initializeGame(){
+ 
     cells.forEach(cell => cell.addEventListener("click", cellClicked));
     restartBtn.addEventListener("click", restartGame);
     statusText.textContent = `${currentPlayer}'s turn`;
-    running = true;
+    running = false;
 
     getNick();
     getColor();
@@ -62,7 +64,7 @@ function cellClicked(){
     const cellIndex = this.getAttribute("data-id");
 
     if(options[cellIndex] != "" || !running){
-        return;
+        return statusText.textContent = "Fyll i namnen";
     }
 
     if (timer === null) {
@@ -112,7 +114,7 @@ function checkWinner(){
         clearInterval(timer);
     }
     else if(!options.includes("")){
-        statusText.textContent = `Draw!`;
+        statusText.textContent = `Oavgjort!`;
         running = false;
         clearInterval(timer);
     }
