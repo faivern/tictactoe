@@ -1,0 +1,233 @@
+/* we had already use it in lab02 */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+*{
+  box-sizing: border-box;
+}
+
+html{
+  font-size: 16px;
+}
+
+body{
+  font-family: 'Roboto', sans-serif;
+  width: 100%;
+  margin: auto;
+  /* for the centering of elements */
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+}
+
+main{
+  flex: 0 0 100%;
+  /* needed after margin: 0 */
+  padding: 0.65rem;
+}
+
+.jumbotron {
+  background-color: #DEDEDE;
+  padding: 1.5rem;
+  border-radius: 0.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.text-center{
+  text-align: center;
+}
+
+form{
+  display: block;
+  border-radius: 0.3rem;
+  border: 2px solid #DEDEDE;
+  box-shadow: 10px 10px 20px #DEDEDE;
+}
+
+form > div{
+  display: flex;
+  flex-flow: column nowrap;
+  padding: 1.14rem 1rem;
+}
+
+.col{
+  flex: 0 0 100%;
+  margin-bottom: 0.3rem;
+}
+
+.col label{
+  line-height: 1.5rem;
+  padding-bottom: 0.15rem;
+  flex: 0 0 100%;
+}
+
+.col input[type=text]{
+  width: 100%;
+  outline: none;
+  padding: 0.55rem 0.5rem 0.4rem 0.5rem;
+  border-radius: 0.3rem;
+  border: 2px solid #DEDEDE;
+}
+
+/* w3 CSS example */
+.col input[type=text]:focus{
+  border: 2px solid #007bff;
+  box-shadow: 0 0 6px #007bff;
+}
+
+/* w3 CSS example */
+::placeholder{
+  color: gray;
+}
+
+.col input[type=color]{
+  width: 100%;
+  height: 2.25rem;
+  padding: 0.3rem;
+  border-radius: 0.3rem;
+  border: 2px solid #DEDEDE;
+  background-color: white;
+}
+
+/* selecting the anchor without using id */
+form div div:last-child{
+  margin-top: 1.75rem;
+  margin-bottom: 0.25rem;
+  text-align: right;
+}
+
+form div a{
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background-color: #007bff;
+  color: white;
+}
+
+#timer {
+
+  
+}
+
+.gameArea{
+  margin: 1.5rem 0;
+  /* this centers the board together with margin:auto on the table */
+  position: relative;
+}
+
+.gameArea table{
+  border-spacing: 0;
+  /* centers board */
+  margin: auto;
+  border-radius: 0.3rem;
+  border: 2px solid #DEDEDE;
+  box-shadow: 10px 10px 20px #DEDEDE;
+}
+
+.gameArea table tr td{
+  width: 125px;
+  height: 125px;
+  font-size: 5rem;
+  border: 1px solid darkgray;
+  cursor: pointer;
+  text-align: center;
+}
+
+
+#statusText{
+  text-align: center;
+  text-decoration: underline;
+  font-size: 2.2rem;
+  border-radius: 0.3rem;
+  border: 2px solid #DEDEDE;
+  box-shadow: 10px 10px 20px #DEDEDE;
+}
+
+aside{
+  display: none;
+  padding-top: 0.5rem;
+  flex: 0 0 100%;
+}
+aside a img{
+  width: 100%;
+}
+
+@media screen and (min-width: 415px){
+  
+  html{
+    font-size: 18px;
+  }
+  body{
+    flex-flow: row wrap;
+  }
+
+  main{
+    padding: 0.5rem 0 0 0;
+    /* width: 50% in flexbox */
+    flex: 0 0 50%;
+  }
+  
+  aside{
+    display: block;
+    /* width: 33% in flexbox */
+    flex: 0 0 30%;
+  }
+
+  /* No need to set 125px again. 
+     Documentation has to be wrong */
+  /*.gameArea table tr td{ */
+  /*   width: 125px; */
+  /*   height: 125px; */
+  /* } */
+}
+
+@media screen and (min-width: 1182px){
+  
+  html{
+    font-size: 22px;
+  }
+  
+  main{
+    /* width: 70% in flexbox */
+    flex: 0 0 70%;
+  }
+
+  aside{
+    /* width: 300px in flexbox */
+    flex: 0 0 300px;
+  }
+
+  /* to make it more similar to the example in the documentation */
+  .jumbotron{
+    padding: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  form > div{
+    padding: 1.14rem 1rem;
+    flex-flow: row wrap;
+    /* creates the 2% gap between col */
+    justify-content: space-between;
+  }
+
+  form div a:hover{
+    border: 2px solid #007bff;
+    background-color: white;
+    color: #007bff;
+  }
+
+  form div div:last-child{
+    text-align: left;
+  }
+
+  .col{
+    /* width: 49% in flexbox */
+    flex: 0 0 49%;
+  }
+
+  .gameArea table tr td{
+    width: 200px;
+    height: 200px;
+  }
+
+}

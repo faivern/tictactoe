@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+    <head>
+        <meta charset="utf-8">
+        <title>Tic-Tac-Toe</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--  changed the url for the css stylesheet:
+    https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/Dealing_with_files 
+    -->
+		<link rel="stylesheet" href="./styles/styles.css">
+    </head>
+    <body>
+        <main>
+            <div class="jumbotron text-center">
+                <h1>Tic-Tac-Toe</h1>
+                <p id="errorMsg">Fyll i nicknames samt färg och börja spela!</p>
+            </div>
+            <form> 
+                <div id="div-in-form">
+                    <div class="col">
+                        <label for="nick1">Nickname spelare 1:</label>
+                        <input type="text" id="nick1" placeholder="nickname" title="nickname för spelare 1">
+                    </div>
+                    <div class="col">
+                        <label for="nick2">Nickname spelare 2:</label>
+                        <input type="text" id="nick2" placeholder="nickname" title="nickname för spelare 2">
+                    </div>
+                    <div class="col">
+                        <label for="color1">Färg spelare 1:</label>
+                        <!--  error in https://validator.w3.org:
+                            Error: Attribute placeholder is only allowed when the input type is
+                    email, number, password, search, tel, text, or url.  -->
+                    <!-- Suggestion: <input type="color" id="color1" value="#FFFFFF" title="färg för spelare 1"> -->
+                    <input type="color" id="color1" value="#FFFFFF" placeholder="nickname" title="färg för spelare 1">
+                </div>
+                <div class="col">
+                    <label for="color2">Färg spelare 2:</label>
+                    <!-- error in https://validator.w3.org:
+                        Error: Attribute placeholder is only allowed when the input type is
+                        email, number, password, search, tel, text, or url.  -->
+                        <!-- Suggestion: <input type="color" id="color2" value="#FFFFFF" title="färg för spelare 2"> -->
+                        <input type="color" id="color2" value="#FFFFFF" placeholder="nickname" title="färg för spelare 2">
+                    </div>
+                
+                    <div id="div-with-a">
+                        <a href="#" id="restartBtn" >Starta nytt spel!</a>
+                    </div>              
+                </div>
+                <div>
+                   
+                    <span id="timer">Tid: 5s</span>
+                  </div>
+            </form>
+            <h2 id="statusText">test</h2>
+            
+            <!-- Gui för spelplan-->
+            <div id="game-area" class="gameArea">
+                <!-- Varje tabell-cell(td) märks med attributet data-id -->
+                <table class="ml-auto mr-auto">
+                    
+                    <tr>                
+                        <td class="cell" data-id='0'> </td>
+                        <td class="cell" data-id='1'> </td>
+                        <td class="cell" data-id='2'> </td>
+                    </tr>
+                    <tr>
+                        <td class="cell" data-id='3'> </td>
+                        <td class="cell" data-id='4'> </td>
+                        <td class="cell" data-id='5'> </td>
+                    </tr>
+                    <tr>
+                        <td class="cell" data-id='6'> </td>
+                        <td class="cell" data-id='7'> </td>
+                        <td class="cell" data-id='8'> </td>
+                    </tr>
+                    
+                </table>
+            </div>
+            
+        </main>
+     
+            
+            <script src="/03-lab/slutkod/script.js"></script>
+        </body>
+        </html>
+        
