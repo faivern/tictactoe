@@ -12,7 +12,7 @@ html{
 body{
   font-family: 'Roboto', sans-serif;
   width: 100%;
-  margin: auto;
+  margin: 0;
   /* for the centering of elements */
   display: flex;
   flex-flow: column nowrap;
@@ -88,11 +88,18 @@ form > div{
   background-color: white;
 }
 
-/* selecting the anchor without using id */
-form div div:last-child{
-  margin-top: 1.75rem;
-  margin-bottom: 0.25rem;
-  text-align: right;
+/* extra CSS */
+form div.timer-box{
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+form div.timer-box input[type=checkbox]{
+  margin: 0.15rem 0.75rem 0.5rem 0.25rem;
+}
+
+form div.timer-box label{
+  font-size: 0.75rem;
 }
 
 form div a{
@@ -102,11 +109,7 @@ form div a{
   border-radius: 0.5rem;
   background-color: #007bff;
   color: white;
-}
-
-#timer {
-
-  
+  text-align: center;
 }
 
 .gameArea{
@@ -119,29 +122,30 @@ form div a{
   border-spacing: 0;
   /* centers board */
   margin: auto;
-  border-radius: 0.3rem;
-  border: 2px solid #DEDEDE;
-  box-shadow: 10px 10px 20px #DEDEDE;
 }
 
 .gameArea table tr td{
   width: 125px;
   height: 125px;
-  font-size: 5rem;
+  font-size: 50px;
   border: 1px solid darkgray;
-  cursor: pointer;
   text-align: center;
-  text-shadow: 1px 1px 2px black, 0 0 1em white, 0 0 0.2em gray;
+  text-shadow: 0px 0px 6px grey;
 }
 
-
-#statusText{
-  text-align: center;
-  text-decoration: underline;
-  font-size: 2.2rem;
+.time-counter{
+  width: 100%;
+  background-color: #DEDEDE;
+  padding: 0.5rem;
   border-radius: 0.3rem;
-  border: 2px solid #DEDEDE;
-  box-shadow: 10px 10px 20px #DEDEDE;
+  margin-top: 1.5rem;
+}
+
+.time-block{
+  width: 0;
+  height: 0.5rem;
+  border-radius: 0 0.3rem 0.3rem 0;
+  background-color: limegreen;
 }
 
 aside{
@@ -151,6 +155,10 @@ aside{
 }
 aside a img{
   width: 100%;
+}
+
+.d-none{
+  display: none !important;
 }
 
 @media screen and (min-width: 415px){
@@ -210,15 +218,27 @@ aside a img{
     /* creates the 2% gap between col */
     justify-content: space-between;
   }
+  
+  form div.timer-box{
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  form div.timer-box input[type=checkbox]{
+    margin: 0.10rem 0.75rem 0 0.5rem;
+  }
 
   form div a:hover{
-    border: 2px solid #007bff;
+    /* now doesn't mess with the flex-box */
+    outline: 2px solid #007bff;
     background-color: white;
     color: #007bff;
   }
 
+  /* selecting the anchor without using id */
   form div div:last-child{
-    text-align: left;
+    display: block;
+    width: 100%;
   }
 
   .col{
@@ -230,5 +250,4 @@ aside a img{
     width: 200px;
     height: 200px;
   }
-
 }
